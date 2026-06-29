@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Klinik Hausgold — Your Year &amp; Our Plan</title>
+<style>
+  :root{
+    --bg:#faf7f2; --card:#ffffff; --ink:#2b2b2f; --soft:#6b6b76; --line:#ece6dc;
+    --gold:#b9974f; --gold-soft:#f3ead6; --green:#3a9b6e; --green-soft:#e7f4ee;
+    --rose:#c98a8a; --rose-soft:#f7ece9; --blue:#5b86b0; --blue-soft:#eaf1f8;
+    --shadow:0 6px 22px rgba(60,45,20,.07); --radius:18px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--bg);
+    color:var(--ink);line-height:1.6;padding:36px 22px 64px}
+  .wrap{max-width:920px;margin:0 auto}
+  /* header */
+  header{text-align:center;margin-bottom:14px}
+  .logo{width:58px;height:58px;border-radius:16px;margin:0 auto 16px;display:grid;place-items:center;
+    background:linear-gradient(135deg,var(--gold),#d8b878);color:#fff;font-weight:800;font-size:22px;box-shadow:var(--shadow)}
+  h1{font-size:27px;font-weight:700;letter-spacing:.2px}
+  .lead{color:var(--soft);font-size:15px;margin-top:6px}
+  .divider{width:54px;height:3px;background:var(--gold);border-radius:2px;margin:22px auto 8px}
+  /* section */
+  .stitle{font-size:13px;text-transform:uppercase;letter-spacing:2.5px;color:var(--gold);
+    text-align:center;margin:44px 0 6px;font-weight:700}
+  .ssub{text-align:center;color:var(--soft);font-size:14px;margin-bottom:22px}
+  /* big numbers */
+  .nums{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .num{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:24px 18px;text-align:center;box-shadow:var(--shadow)}
+  .num .big{font-size:32px;font-weight:800;color:var(--ink)}
+  .num .lbl{font-size:13.5px;color:var(--soft);margin-top:6px}
+  .num .sub{font-size:12px;color:var(--gold);margin-top:8px;font-weight:600}
+  /* finding list */
+  .find{display:flex;gap:18px;background:var(--card);border:1px solid var(--line);
+    border-radius:var(--radius);padding:22px 24px;box-shadow:var(--shadow);margin-bottom:14px}
+  .find .ic{flex:0 0 50px;height:50px;border-radius:14px;display:grid;place-items:center;font-size:24px}
+  .ic.g{background:var(--gold-soft)} .ic.gr{background:var(--green-soft)} .ic.r{background:var(--rose-soft)} .ic.b{background:var(--blue-soft)}
+  .find h3{font-size:17px;margin-bottom:5px}
+  .find p{font-size:14.5px;color:var(--soft)}
+  .find p b{color:var(--ink)}
+  .tagline{display:inline-block;margin-top:10px;font-size:12.5px;font-weight:700;padding:4px 11px;border-radius:999px}
+  .t-good{background:var(--green-soft);color:var(--green)}
+  .t-watch{background:var(--rose-soft);color:var(--rose)}
+  /* busy months strip */
+  .season{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow)}
+  .season .row{display:flex;gap:7px;align-items:flex-end;height:120px;margin-bottom:10px}
+  .season .m{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+  .season .m .bar{width:62%;border-radius:6px 6px 0 0;background:#e8ddc6}
+  .season .m .bar.hi{background:linear-gradient(180deg,#d8b878,var(--gold))}
+  .season .m .bar.lo{background:#e9cfcf}
+  .season .lbls{display:flex;gap:7px}
+  .season .lbls div{flex:1;text-align:center;font-size:11px;color:var(--soft)}
+  .season .lbls div.hi{color:var(--gold);font-weight:700}
+  .legend{display:flex;gap:18px;justify-content:center;margin-top:14px;font-size:12.5px;color:var(--soft);flex-wrap:wrap}
+  .legend span{display:inline-flex;align-items:center;gap:6px}
+  .dot{width:11px;height:11px;border-radius:3px;display:inline-block}
+  /* plan */
+  .plan{counter-reset:step}
+  .step{display:flex;gap:18px;background:var(--card);border:1px solid var(--line);
+    border-radius:var(--radius);padding:22px 24px;box-shadow:var(--shadow);margin-bottom:14px;align-items:flex-start}
+  .step .no{counter-increment:step;flex:0 0 38px;height:38px;border-radius:50%;
+    background:linear-gradient(135deg,var(--gold),#d8b878);color:#fff;font-weight:800;
+    display:grid;place-items:center;font-size:16px}
+  .step .no::before{content:counter(step)}
+  .step h3{font-size:16.5px;margin-bottom:4px}
+  .step p{font-size:14.5px;color:var(--soft)}
+  /* goal banner */
+  .goal{background:linear-gradient(135deg,#2b2b2f,#3b3a36);color:#fff;border-radius:var(--radius);
+    padding:30px;text-align:center;box-shadow:var(--shadow);margin-top:8px}
+  .goal .k{font-size:14px;letter-spacing:2px;text-transform:uppercase;color:#d8b878;font-weight:700}
+  .goal .arrow{display:flex;align-items:center;justify-content:center;gap:18px;margin:16px 0 8px;flex-wrap:wrap}
+  .goal .box{text-align:center}
+  .goal .box .n{font-size:34px;font-weight:800}
+  .goal .box .l{font-size:12.5px;color:#c9c6bd}
+  .goal .ar{font-size:26px;color:#d8b878}
+  .goal .note{font-size:13.5px;color:#c9c6bd;margin-top:8px}
+  footer{text-align:center;color:var(--soft);font-size:12.5px;margin-top:40px;border-top:1px solid var(--line);padding-top:20px}
+  /* KPI cards (client) */
+  .kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;box-shadow:var(--shadow)}
+  .kpi .lbl{font-size:12.5px;text-transform:uppercase;letter-spacing:1px;color:var(--soft);font-weight:600}
+  .kpi .big{font-size:34px;font-weight:800;margin:8px 0 2px}
+  .kpi .meta{font-size:13px;color:var(--soft)}
+  .pill{display:inline-flex;align-items:center;gap:5px;font-weight:700;font-size:12.5px;padding:4px 11px;border-radius:999px;margin-top:12px}
+  .pill.bad{background:var(--rose-soft);color:#b96b6b}
+  .pill.ok{background:var(--green-soft);color:var(--green)}
+  /* origin / revenue bars (client) */
+  .barbox{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px 26px;box-shadow:var(--shadow)}
+  .brow{display:flex;align-items:center;gap:14px;padding:13px 0;border-bottom:1px solid var(--line)}
+  .brow:last-child{border-bottom:none}
+  .brow .nm{flex:0 0 168px;font-size:14px}
+  .brow .nm small{display:block;color:var(--soft);font-size:11.5px}
+  .brow .tk{flex:1;height:24px;background:#f1ece2;border-radius:7px;overflow:hidden}
+  .brow .tk .f{height:100%;border-radius:7px;display:flex;align-items:center;justify-content:flex-end;padding-right:9px;font-size:12px;font-weight:700;color:#fff}
+  .brow .f.gold{background:linear-gradient(90deg,#d8b878,var(--gold))}
+  .brow .f.soft{background:#cdbfa0}
+  .brow .vv{flex:0 0 96px;text-align:right;font-size:13.5px;color:var(--soft);font-weight:600}
+  @media(max-width:760px){.nums,.kpis{grid-template-columns:1fr}.goal .arrow{flex-direction:column}.brow .nm{flex-basis:128px}}
+  @media print{@page{size:A4;margin:12mm}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    body{padding:0}.find,.step,.num,.season,.goal{break-inside:avoid;box-shadow:none}.stitle{break-after:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="logo">KH</div>
+    <h1>Your Year at a Glance</h1>
+    <div class="lead">Klinik Hausgold · what we learned from your numbers, and what we'll do next</div>
+    <div class="divider"></div>
+  </header>
+
+  <!-- The year in simple numbers -->
+  <div class="stitle">How your year looked</div>
+  <div class="ssub">The last 12 months, compared with where we want to be</div>
+  <div class="kpis">
+    <div class="kpi">
+      <div class="lbl">Earned per month</div>
+      <div class="big">€141,750</div>
+      <div class="meta">Goal: €200,000</div>
+      <div class="pill bad">▼ €58,250 below goal</div>
+    </div>
+    <div class="kpi">
+      <div class="lbl">New people contacting you</div>
+      <div class="big">46<span style="font-size:16px;color:var(--soft)"> / month</span></div>
+      <div class="meta">Goal: 80</div>
+      <div class="pill bad">▼ 34 below goal</div>
+    </div>
+    <div class="kpi">
+      <div class="lbl">New patients</div>
+      <div class="big">37<span style="font-size:16px;color:var(--soft)"> / month</span></div>
+      <div class="meta">Goal: 55</div>
+      <div class="pill bad">▼ 18 below goal</div>
+    </div>
+    <div class="kpi">
+      <div class="lbl">Consultations that become patients</div>
+      <div class="big">81%</div>
+      <div class="meta">Goal: 75%</div>
+      <div class="pill ok">▲ above your goal</div>
+    </div>
+  </div>
+  <p style="text-align:center;color:var(--soft);font-size:14px;margin-top:14px;max-width:640px;margin-left:auto;margin-right:auto">
+    The good news: when someone comes in, you almost always win them — better than your own goal. The gap is simply that <b style="color:var(--ink)">not enough new people are contacting you yet</b>.</p>
+
+  <!-- Where patients come from -->
+  <div class="stitle">Where your new patients come from</div>
+  <div class="ssub">Out of every 100 new patients last year</div>
+  <div class="barbox">
+    <div class="brow"><div class="nm">Recommendations<small>Friends, family &amp; happy patients</small></div><div class="tk"><div class="f gold" style="width:100%">82%</div></div><div class="vv">82 in 100</div></div>
+    <div class="brow"><div class="nm">Google search<small>People looking up your name</small></div><div class="tk"><div class="f soft" style="width:14%"></div></div><div class="vv">11 in 100</div></div>
+    <div class="brow"><div class="nm">Google Maps<small>Your local profile</small></div><div class="tk"><div class="f soft" style="width:6%"></div></div><div class="vv">4 in 100</div></div>
+    <div class="brow"><div class="nm">Instagram<small>Social media</small></div><div class="tk"><div class="f soft" style="width:4%"></div></div><div class="vv">2 in 100</div></div>
+  </div>
+  <p style="text-align:center;color:var(--soft);font-size:14px;margin-top:14px;max-width:640px;margin-left:auto;margin-right:auto">
+    Almost everyone finds you through <b style="color:var(--ink)">word of mouth</b>. That's wonderful — and it's exactly why your online presence is such a big opportunity to grow.</p>
+
+  <!-- What we found -->
+  <div class="stitle">What we found in your clinic</div>
+  <div class="ssub">Four things your numbers told us</div>
+
+  <div class="find">
+    <div class="ic g">🗣️</div>
+    <div>
+      <h3>You grow almost entirely by recommendation</h3>
+      <p><b>8 out of every 10 new patients</b> come because someone recommended you. Your reputation is outstanding — a <b>4.9-star</b> rating. This is your biggest strength.</p>
+      <span class="tagline t-good">A great strength — but also a limit</span>
+    </div>
+  </div>
+
+  <div class="find">
+    <div class="ic gr">📅</div>
+    <div>
+      <h3>You have two busy seasons every year</h3>
+      <p>You get the most new patients in <b>spring (April–June)</b> and <b>autumn (October–November)</b>. Things slow down in <b>August</b> and in <b>January–February</b>. This happens like clockwork — so we can plan for it.</p>
+      <span class="tagline t-good">Predictable — easy to plan around</span>
+    </div>
+  </div>
+
+  <div class="find">
+    <div class="ic r">📱</div>
+    <div>
+      <h3>Many people see you online — but don't reach out</h3>
+      <p>In a busy month, <b>over 7,000 people saw you on Instagram</b> and <b>5,000 looked you up on Google</b> — yet almost none of them contacted the clinic. That attention is going to waste right now.</p>
+      <span class="tagline t-watch">The biggest missed opportunity</span>
+    </div>
+  </div>
+
+  <div class="find">
+    <div class="ic b">💶</div>
+    <div>
+      <h3>You're not advertising at all</h3>
+      <p>Right now you spend almost nothing on ads. The few months you did, each new patient cost only <b>€17–20</b> to bring in — for treatments worth hundreds or thousands. There's real room to grow here, safely.</p>
+      <span class="tagline t-good">Untapped — lots of room</span>
+    </div>
+  </div>
+
+  <!-- Busy months visual -->
+  <div class="stitle">Your busy and quiet months</div>
+  <div class="ssub">How many new people contact you, month by month</div>
+  <div class="season">
+    <div class="row">
+      <div class="m"><div class="bar" style="height:79%"></div></div>
+      <div class="m"><div class="bar lo" style="height:50%"></div></div>
+      <div class="m"><div class="bar" style="height:88%"></div></div>
+      <div class="m"><div class="bar hi" style="height:95%"></div></div>
+      <div class="m"><div class="bar hi" style="height:100%"></div></div>
+      <div class="m"><div class="bar" style="height:84%"></div></div>
+      <div class="m"><div class="bar lo" style="height:61%"></div></div>
+      <div class="m"><div class="bar lo" style="height:54%"></div></div>
+      <div class="m"><div class="bar" style="height:82%"></div></div>
+      <div class="m"><div class="bar hi" style="height:91%"></div></div>
+      <div class="m"><div class="bar hi" style="height:96%"></div></div>
+      <div class="m"><div class="bar hi" style="height:100%"></div></div>
+    </div>
+    <div class="lbls">
+      <div>Jul</div><div>Aug</div><div>Sep</div><div class="hi">Oct</div><div class="hi">Nov</div><div>Dec</div><div>Jan</div><div>Feb</div><div>Mar</div><div class="hi">Apr</div><div class="hi">May</div><div class="hi">Jun</div>
+    </div>
+    <div class="legend">
+      <span><span class="dot" style="background:var(--gold)"></span> Busy months</span>
+      <span><span class="dot" style="background:#e9cfcf"></span> Quiet months</span>
+    </div>
+  </div>
+
+  <!-- Revenue mix -->
+  <div class="stitle">What each treatment brings in</div>
+  <div class="ssub">Your total income by treatment, over the year</div>
+  <div class="barbox">
+    <div class="brow"><div class="nm">Skin consultations<small>226 done · how most patients start</small></div><div class="tk"><div class="f gold" style="width:100%">€147k</div></div><div class="vv">€650 each</div></div>
+    <div class="brow"><div class="nm">Botox / fillers<small>142 done · returning patients</small></div><div class="tk"><div class="f gold" style="width:87%">€128k</div></div><div class="vv">€900 each</div></div>
+    <div class="brow"><div class="nm">Laser treatments<small>90 done · growing</small></div><div class="tk"><div class="f gold" style="width:73%">€108k</div></div><div class="vv">€1,200 each</div></div>
+    <div class="brow"><div class="nm">Aesthetic procedures<small>21 done · higher value</small></div><div class="tk"><div class="f soft" style="width:50%">€74k</div></div><div class="vv">€3,500 each</div></div>
+    <div class="brow"><div class="nm">Surgery<small>9 done · Dr. Weber · premium</small></div><div class="tk"><div class="f soft" style="width:46%">€68k</div></div><div class="vv">€7,500 each</div></div>
+    <div class="brow"><div class="nm">Follow-ups<small>174 done · ongoing care</small></div><div class="tk"><div class="f soft" style="width:38%">€56k</div></div><div class="vv">€320 each</div></div>
+    <div class="brow"><div class="nm">Skin analysis<small>56 done · a great first step</small></div><div class="tk"><div class="f soft" style="width:18%">€27k</div></div><div class="vv">€480 each</div></div>
+  </div>
+  <p style="text-align:center;color:var(--soft);font-size:14px;margin-top:14px;max-width:660px;margin-left:auto;margin-right:auto">
+    Consultations, Botox and laser are your everyday engine. Surgery and aesthetic procedures are rarer but very valuable — even <b style="color:var(--ink)">one more surgery a month adds about €7,500</b>.</p>
+
+  <!-- Our plan -->
+  <div class="stitle">What we'll do about it</div>
+  <div class="ssub">Our plan, in four simple moves</div>
+  <div class="plan">
+    <div class="step">
+      <div class="no"></div>
+      <div><h3>Advertise during your busy seasons</h3>
+        <p>We'll run simple online ads in spring and autumn — when people are already looking for treatments — to bring in more new patients exactly when they're ready.</p></div>
+    </div>
+    <div class="step">
+      <div class="no"></div>
+      <div><h3>Make it easy to book from Google &amp; Instagram</h3>
+        <p>The thousands of people who already find you online will get a clear, one-tap way to contact and book — so that attention finally turns into patients.</p></div>
+    </div>
+    <div class="step">
+      <div class="no"></div>
+      <div><h3>Protect your word-of-mouth engine</h3>
+        <p>Your reputation is gold. We'll keep your reviews growing and gently encourage happy patients to recommend you — so your strongest source keeps getting stronger.</p></div>
+    </div>
+    <div class="step">
+      <div class="no"></div>
+      <div><h3>Fill the quiet months</h3>
+        <p>With special offers in summer and January, we'll smooth out the slow periods — keeping your calendar fuller all year round.</p></div>
+    </div>
+  </div>
+
+  <!-- Goal -->
+  <div class="stitle">Where we're heading</div>
+  <div class="goal">
+    <div class="k">Our shared goal</div>
+    <div class="arrow">
+      <div class="box"><div class="n">46</div><div class="l">new contacts / month today</div></div>
+      <div class="ar">→</div>
+      <div class="box"><div class="n">80</div><div class="l">new contacts / month</div></div>
+    </div>
+    <div class="note">You already turn 8 in 10 consultations into patients — so more contacts means more patients, and revenue close to <b style="color:#fff">€200,000 a month</b>.</div>
+  </div>
+
+  <footer>
+    Klinik Hausgold · Annual review prepared by your marketing team · Based on your real clinic, website, Google &amp; Instagram data.
+  </footer>
+
+</div>
+</body>
+</html>
